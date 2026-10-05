@@ -428,7 +428,8 @@
   var state = [];
   var editingId = null;
   var confirmId = null;
-  var currentFilter = 'all';
+  var currentFilter = 'active';
+  var currentPeriod = 'all';
   var selectedCategory = 'shopping';
   var calCursor = (function () { var d = new Date(); return { y: d.getFullYear(), m: d.getMonth() }; })();
 
@@ -713,6 +714,34 @@
     return card;
   }
 
+  // data de quitação estimada = mês da última parcela + dia de vencimento
+  function payoffDate(e) {
+    var ym = addMonths(e.start, Math.max(0, (e.installments || 1) - 1));
+    var parts = ym.split('-');
+    var day = e.dueDay || 1;
+    return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, day);
+  }
+
+  function inPeriod(e) {
+    if (currentPeriod === 'all') return true;
+    var now = new Date();
+    var d = payoffDate(e);
+    // já está quitada: se o vencimento da última parcela for futuro, conta como hoje
+    var eff = d > now ? now : d;
+    if (currentPeriod === '30' || currentPeriod === '90') {
+      var days = parseInt(currentPeriod, 10);
+      var from = new Date(now.getFullYear(), now.getMonth(), now.getDate() - days);
+      return eff >= from;
+    }
+    if (currentPeriod === 'month') {
+      return eff.getFullYear() === now.getFullYear() && eff.getMonth() === now.getMonth();
+    }
+    if (currentPeriod === 'year') {
+      return eff.getFullYear() === now.getFullYear();
+    }
+    return true;
+  }
+
   function renderCards() {
     var wrap = document.getElementById('cards');
     wrap.innerHTML = '';
@@ -720,7 +749,8 @@
     var list = state.filter(function (e) {
       if (currentFilter === 'all') return true;
       var d = derive(e);
-      return currentFilter === 'done' ? d.done : !d.done;
+      if (currentFilter !== 'done') return !d.done;
+      return d.done && inPeriod(e);
     });
     document.getElementById('count').textContent = list.length;
 
@@ -809,6 +839,15 @@
     if (!btn) return;
     currentFilter = btn.dataset.filter;
     document.querySelectorAll('#filterRow .chip').forEach(function (c) { c.classList.toggle('active', c === btn); });
+    document.getElementById('periodRow').hidden = (currentFilter !== 'done');
+    renderCards();
+  });
+
+  document.getElementById('periodRow').addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.chip');
+    if (!btn) return;
+    currentPeriod = btn.dataset.period;
+    document.querySelectorAll('#periodRow .chip').forEach(function (c) { c.classList.toggle('active', c === btn); });
     renderCards();
   });
 

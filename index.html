@@ -62,9 +62,17 @@
       </section>
 
       <div class="filter-row" id="filterRow">
-        <button class="chip active" data-filter="all">Todas</button>
-        <button class="chip" data-filter="active">Ativas</button>
+        <button class="chip active" data-filter="active">Ativas</button>
         <button class="chip" data-filter="done">Quitadas</button>
+        <button class="chip" data-filter="all">Todas</button>
+      </div>
+
+      <div class="filter-row period-row" id="periodRow" hidden>
+        <button class="chip active" data-period="all">Todas</button>
+        <button class="chip" data-period="30">Últimos 30 dias</button>
+        <button class="chip" data-period="90">Últimos 90 dias</button>
+        <button class="chip" data-period="month">Este mês</button>
+        <button class="chip" data-period="year">Este ano</button>
       </div>
 
       <div class="section-head">

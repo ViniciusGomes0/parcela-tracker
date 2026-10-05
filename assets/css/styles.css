@@ -170,6 +170,13 @@ header.top .sub { color: var(--text-3); font-size: 13px; margin-top: 6px; font-w
 
 /* Filter chips */
 .filter-row { display: flex; gap: 8px; margin: 0 2px 16px; }
+.period-row {
+  margin-top: -8px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px; scrollbar-width: none;
+}
+.period-row::-webkit-scrollbar { display: none; }
+.period-row .chip { flex: 0 0 auto; white-space: nowrap; }
+.period-row[hidden] { display: none; }
 .chip {
   padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
   background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
