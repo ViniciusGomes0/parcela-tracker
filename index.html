@@ -136,10 +136,13 @@
       <section class="dash spend-dash">
         <div class="stat brandcard">
           <div class="spark"></div>
-          <div class="label">Total gasto no mês</div>
+          <div class="spend-card-head">
+            <div class="label">Total gasto no mês</div>
+            <span class="month-badge" id="spendCurrentBadge" hidden>Mês atual</span>
+          </div>
           <div class="value live" id="spendTotal">R$ 0,00</div>
           <div class="meta" id="spendTotalMeta">Nenhum gasto lançado</div>
-          <button class="btn ghost sm" id="spendTodayBtn" style="margin-top:12px">Mês atual</button>
+          <button class="btn ghost sm jump-month" id="spendTodayBtn" hidden>↩ Voltar ao mês atual</button>
         </div>
       </section>
 

@@ -1718,6 +1718,15 @@
     var y = spendCursor.y, m = spendCursor.m, key = spendMonthKey();
     document.getElementById('spendTitle').textContent = monthNamesFull[m] + ' de ' + y;
 
+    // indica o mês atual de verdade: badge quando é o mês corrente,
+    // botão de atalho quando se está navegando em outro mês.
+    var now = new Date();
+    var isCurrentMonth = now.getFullYear() === y && now.getMonth() === m;
+    var curBadge = document.getElementById('spendCurrentBadge');
+    var jumpBtn = document.getElementById('spendTodayBtn');
+    if (curBadge) curBadge.hidden = !isCurrentMonth;
+    if (jumpBtn) jumpBtn.hidden = isCurrentMonth;
+
     var items = spend.entries.filter(function (e) { return e.date && e.date.slice(0, 7) === key; });
     items.sort(function (a, b) {
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;      // dia mais recente primeiro

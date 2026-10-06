@@ -611,6 +611,35 @@ header.top .sub { color: var(--text-3); font-size: 13px; margin-top: 6px; font-w
 
 /* ===== Aba Gastos (dia a dia) ===== */
 .spend-dash { grid-template-columns: 1fr; margin-bottom: 6px; }
+.spend-dash .brandcard { padding: 18px; }
+
+/* cabeçalho do card: título + indicador de mês atual */
+.spend-card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.month-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 800; letter-spacing: .2px;
+  padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+.month-badge::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.month-badge[hidden] { display: none; }
+
+/* botão de atalho para voltar ao mês atual (só aparece fora dele) */
+.btn.jump-month {
+  width: 100%; margin-top: 14px; justify-content: center;
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+  border-color: color-mix(in srgb, var(--brand) 28%, transparent);
+  color: var(--brand); font-weight: 700;
+}
+.btn.jump-month:active { transform: scale(.985); }
+.btn.jump-month[hidden] { display: none; }
 
 .method-summary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0 4px; }
 .method-summary:empty { display: none; }
