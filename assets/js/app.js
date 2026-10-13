@@ -490,7 +490,7 @@
     return {
       per: per, paid: paid, remaining: remaining, pct: pct,
       done: paid >= e.installments, canPay: canPay,
-      nextIdx: paid
+      nextIdx: paid, started: idx >= 0
     };
   }
 
@@ -543,7 +543,8 @@
       total += e.total;
       remaining += d.remaining;
       paidSum += d.per * d.paid;
-      if (!d.done) { monthly += d.per; active++; }
+      // só compromete o salário do mês quando a compra já começou
+      if (!d.done && d.started) { monthly += d.per; active++; }
     });
     document.getElementById('stMonthly').textContent = fmtBRL.format(monthly);
     document.getElementById('stMonthlyMeta').textContent =
