@@ -533,6 +533,7 @@
   // ---- dashboard ----
   function renderDash() {
     var monthly = 0, remaining = 0, total = 0, paidSum = 0, active = 0;
+    var n = nowYM();
     state.forEach(function (e) {
       var d = derive(e);
       if (e.fixed) {
@@ -543,12 +544,16 @@
       total += e.total;
       remaining += d.remaining;
       paidSum += d.per * d.paid;
-      // só compromete o salário do mês quando a compra já começou
-      if (!d.done && d.started) { monthly += d.per; active++; }
+      // Compromisso DO MÊS corrente: conta a parcela que vence neste mês do
+      // calendário, PAGA OU NÃO. Pagar uma parcela não "libera" o salário dentro
+      // do mesmo mês (o dinheiro já saiu), então a sobra fica estável no mês e
+      // não infla quando a última parcela de uma conta é quitada.
+      var idxNow = monthDiffTo(e.start, n.y, n.m);
+      if (idxNow >= 0 && idxNow < e.installments) { monthly += d.per; active++; }
     });
     document.getElementById('stMonthly').textContent = fmtBRL.format(monthly);
     document.getElementById('stMonthlyMeta').textContent =
-      active ? active + (active === 1 ? ' compra ativa' : ' compras ativas') : 'Nenhuma parcela ativa';
+      active ? active + (active === 1 ? ' parcela este mês' : ' parcelas este mês') : 'Nenhuma parcela este mês';
     document.getElementById('stRemaining').textContent = fmtBRL.format(remaining);
     document.getElementById('stRemainingMeta').textContent =
       remaining > 0 ? 'a pagar' : 'Tudo quitado 🎉';
