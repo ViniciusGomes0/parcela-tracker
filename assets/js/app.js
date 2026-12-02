@@ -549,13 +549,13 @@
       // do mesmo mês (o dinheiro já saiu), então a sobra fica estável no mês e
       // não infla quando a última parcela de uma conta é quitada.
       var idxNow = monthDiffTo(e.start, n.y, n.m);
-      // Conta a parcela que vence neste mês (paga ou não). Também conta
-      // parcelas EM ATRASO: se o cronograma já terminou mas ainda há parcela
-      // não paga, o dinheiro ainda não saiu, então ela segue pesando na sobra.
-      // Só deixa de contar quando a conta está quitada E o mês já passou do
-      // cronograma original.
-      var pending = (e.paid || 0) < e.installments;
-      if (idxNow >= 0 && (idxNow < e.installments || pending)) { monthly += d.per; active++; }
+      // Uma conta pesa no compromisso do mês enquanto AINDA DEVE: já começou
+      // (idxNow >= 0) e não está quitada (paid < installments). Isso:
+      //  - inclui parcelas EM ATRASO (cronograma terminou mas falta parcela);
+      //  - exclui contas JÁ QUITADAS, que não devem mais descontar do salário
+      //    (antes uma conta paga dentro do cronograma ainda era somada, somando
+      //    parcelas a mais e inflando o compromisso).
+      if (idxNow >= 0 && (e.paid || 0) < e.installments) { monthly += d.per; active++; }
     });
     document.getElementById('stMonthly').textContent = fmtBRL.format(monthly);
     document.getElementById('stMonthlyMeta').textContent =
